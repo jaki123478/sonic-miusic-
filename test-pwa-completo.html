@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Completo PWA - Sonic Music</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .test-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .test-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .test-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        
+        .test-status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .status-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .log {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .log-entry {
+            margin: 2px 0;
+            padding: 2px 0;
+        }
+        
+        .mobile-info {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #92400e;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .controls {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Test PWA Sonic Music</h1>
+        
+        <div class="mobile-info">
+            <strong>📱 Per testare sul telefono:</strong>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li>Apri questa pagina sul tuo smartphone</li>
+                <li>Usa Chrome DevTools per simulare offline (F12 > Network > Offline)</li>
+                <li>Prova a installare la PWA dal menu del browser</li>
+            </ul>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Installazione PWA</h3>
+                <p>Verifica che l'app possa essere installata sul telefono</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Background Sync</h3>
+                <p>Test sincronizzazione in background</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📴</div>
+                <h3>Modalità Offline</h3>
+                <p>Verifica funzionamento senza connessione</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Cache Storage</h3>
+                <p>Test salvataggio dati locali</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" onclick="startTests()" id="startBtn">🚀 Avvia Test Completo</button>
+            <button class="btn" onclick="testOfflineMode()" id="offlineBtn">📴 Test Offline</button>
+            <button class="btn" onclick="clearResults()" id="clearBtn">🗑️ Pulisci Risultati</button>
+        </div>
+        
+        <div id="testResults"></div>
+        
+        <div class="results" id="summary" style="display: none;">
+            <h3>Riepilogo Test</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="summaryText"></div>
+        </div>
+        
+        <div class="log" id="logContainer">
+            <div style="color: #94a3b8; font-style: italic;">I log appariranno qui...</div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {};
+        let swRegistration = null;
+        
+        function log(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const timestamp = new Date().toLocaleTimeString();
+            const colors = {
+                info: '#60a5fa',
+                success: '#34d399',
+                error: '#f87171',
+                warning: '#fbbf24'
+            };
+            
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `[${timestamp}] <span style="color: ${colors[type] || colors.info}">${message}</span>`;
+            
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function updateTestStatus(testName, status, message) {
+            const resultsContainer = document.getElementById('testResults');
+            const existingTest = document.getElementById(`test-${testName}`);
+            
+            const statusClass = status === 'success' ? 'status-success' : 
+                              status === 'error' ? 'status-error' : 
+                              status === 'pending' ? 'status-pending' : 'status-info';
+            
+            if (existingTest) {
+                existingTest.innerHTML = `
+                    <div class="test-title">
+                        <span class="test-icon">${getTestIcon(testName)}</span>
+                        ${getTestTitle(testName)}
+                    </div>
+                    <div class="test-status ${statusClass}">${message}</div>
+                `;
+            } else {
+                const testDiv = document.createElement('div');
+                testDiv.className = 'test-section';
+                testDiv.id = `test-${testName}`;
+                testDiv.innerHTML = `
+                    <div class="test-title">
+                        <span class="test-icon">${getTestIcon(testName)}</span>
+                        ${getTestTitle(testName)}
+                    </div>
+                    <div class="test-status ${statusClass}">${message}</div>
+                `;
+                resultsContainer.appendChild(testDiv);
+            }
+        }
+        
+        function getTestIcon(testName) {
+            const icons = {
+                'service-worker': '📱',
+                'cache': '💾',
+                'sync': '🔄',
+                'offline': '📴',
+                'install': '📲',
+                'notifications': '🔔',
+                'performance': '⚡'
+            };
+            return icons[testName] || '🧪';
+        }
+        
+        function getTestTitle(testName) {
+            const titles = {
+                'service-worker': 'Service Worker',
+                'cache': 'Cache Storage',
+                'sync': 'Background Sync',
+                'offline': 'Modalità Offline',
+                'install': 'Installazione PWA',
+                'notifications': 'Notifiche Push',
+                'performance': 'Performance'
+            };
+            return titles[testName] || testName;
+        }
+        
+        async function startTests() {
+            log('Avvio test PWA...', 'info');
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('summary').style.display = 'none';
+            
+            testResults = {};
+            
+            // Test 1: Service Worker
+            await testServiceWorker();
+            
+            // Test 2: Cache
+            await testCacheAPI();
+            
+            // Test 3: Background Sync
+            await testBackgroundSync();
+            
+            // Test 4: Offline
+            await testOfflineMode();
+            
+            // Test 5: Installazione
+            await testPWAInstall();
+            
+            // Test 6: Notifiche
+            await testNotifications();
+            
+            // Test 7: Performance
+            await testPerformance();
+            
+            showSummary();
+            document.getElementById('startBtn').disabled = false;
+        }
+        
+        async function testServiceWorker() {
+            updateTestStatus('service-worker', 'pending', 'Testing Service Worker...');
+            
+            if (!('serviceWorker' in navigator)) {
+                updateTestStatus('service-worker', 'error', 'Service Worker non supportato');
+                log('Service Worker non supportato', 'error');
+                return false;
+            }
+            
+            try {
+                const registration = await navigator.serviceWorker.register('/service-worker.js');
+                swRegistration = registration;
+                updateTestStatus('service-worker', 'success', `Service Worker registrato: ${registration.scope}`);
+                log('Service Worker registrato con successo', 'success');
+                testResults.serviceWorker = true;
+                return true;
+            } catch (error) {
+                updateTestStatus('service-worker', 'error', `Errore: ${error.message}`);
+                log(`Errore Service Worker: ${error.message}`, 'error');
+                testResults.serviceWorker = false;
+                return false;
+            }
+        }
+        
+        async function testCacheAPI() {
+            updateTestStatus('cache', 'pending', 'Testing Cache API...');
+            
+            if (!('caches' in window)) {
+                updateTestStatus('cache', 'error', 'Cache API non supportata');
+                log('Cache API non supportata', 'error');
+                return false;
+            }
+            
+            try {
+                const cache = await caches.open('sonic-music-state');
+                const testData = {
+                    timestamp: Date.now(),
+                    lastSync: new Date().toISOString(),
+                    backgroundActive: true,
+                    favorites: ['test-song-1', 'test-song-2']
+                };
+                
+                await cache.put('/music-state-test', new Response(JSON.stringify(testData)));
+                const response = await cache.match('/music-state-test');
+                
+                if (response) {
+                    const data = await response.json();
+                    updateTestStatus('cache', 'success', 'Cache API funzionante');
+                    log('Cache API testata con successo', 'success');
+                    testResults.cache = true;
+                    return true;
+                }
+                
+                return false;
+            } catch (error) {
+                updateTestStatus('cache', 'error', `Errore: ${error.message}`);
+                log(`Errore Cache API: ${error.message}`, 'error');
+                testResults.cache = false;
+                return false;
+            }
+        }
+        
+        async function testBackgroundSync() {
+            updateTestStatus('sync', 'pending', 'Testing Background Sync...');
+            
+            if (!swRegistration || !('sync' in swRegistration)) {
+                updateTestStatus('sync', 'error', 'Background sync non disponibile');
+                log('Background sync non disponibile', 'error');
+                return false;
+            }
+            
+            try {
+                await swRegistration.sync.register('background-music-sync');
+                updateTestStatus('sync', 'success', 'Background sync registrato');
+                log('Background sync registrato con successo', 'success');
+                testResults.sync = true;
+                return true;
+            } catch (error) {
+                updateTestStatus('sync', 'error', `Errore: ${error.message}`);
+                log(`Errore Background Sync: ${error.message}`, 'error');
+                testResults.sync = false;
+                return false;
+            }
+        }
+        
+        async function testOfflineMode() {
+            updateTestStatus('offline', 'pending', 'Testing modalità offline...');
+            
+            if ('onLine' in navigator) {
+                updateTestStatus('offline', 'info', `Stato rete: ${navigator.onLine ? 'Online' : 'Offline'}`);
+                log(`Stato rete: ${navigator.onLine ? 'Online' : 'Offline'}`, 'info');
+                
+                window.addEventListener('online', () => {
+                    log('Connessione ripristinata', 'success');
+                });
+                
+                window.addEventListener('offline', () => {
+                    log('Connessione persa', 'error');
+                });
+                
+                testResults.offline = true;
+                return true;
+            } else {
+                updateTestStatus('offline', 'error', 'Stato rete non rilevabile');
+                log('Stato rete non rilevabile', 'error');
+                testResults.offline = false;
+                return false;
+            }
+        }
+        
+        async function testPWAInstall() {
+            updateTestStatus('install', 'pending', 'Testing installazione PWA...');
+            
+            try {
+                const response = await fetch('/manifest.json');
+                if (response.ok) {
+                    const manifest = await response.json();
+                    updateTestStatus('install', 'success', `Manifest: ${manifest.short_name || manifest.name}`);
+                    log(`Manifest caricato: ${manifest.name || manifest.short_name}`, 'success');
+                    testResults.install = true;
+                    return true;
+                } else {
+                    updateTestStatus('install', 'error', 'Manifest non trovato');
+                    log('Manifest non trovato', 'error');
+                    testResults.install = false;
+                    return false;
+                }
+            } catch (error) {
+                updateTestStatus('install', 'error', `Errore: ${error.message}`);
+                log(`Errore caricamento manifest: ${error.message}`, 'error');
+                testResults.install = false;
+                return false;
+            }
+        }
+        
+        async function testNotifications() {
+            updateTestStatus('notifications', 'pending', 'Testing notifiche...');
+            
+            if (!('Notification' in window)) {
+                updateTestStatus('notifications', 'error', 'Notifiche non supportate');
+                log('Notifiche non supportate', 'error');
+                return false;
+            }
+            
+            try {
+                const permission = await Notification.requestPermission();
+                updateTestStatus('notifications', 'info', `Permessi: ${permission}`);
+                log(`Permessi notifiche: ${permission}`, 'info');
+                
+                if (permission === 'granted') {
+                    new Notification('Sonic Music', {
+                        body: 'Test notifiche PWA funzionante!',
+                        icon: '/logo192.png'
+                    });
+                    log('Notifica di test inviata', 'success');
+                    testResults.notifications = true;
+                    return true;
+                }
+                
+                testResults.notifications = false;
+                return false;
+            } catch (error) {
+                updateTestStatus('notifications', 'error', `Errore: ${error.message}`);
+                log(`Errore notifiche: ${error.message}`, 'error');
+                testResults.notifications = false;
+                return false;
+            }
+        }
+        
+        async function testPerformance() {
+            updateTestStatus('performance', 'pending', 'Testing performance...');
+            
+            if ('storage' in navigator && 'estimate' in navigator.storage) {
+                try {
+                    const estimate = await navigator.storage.estimate();
+                    const quotaMB = (estimate.quota / 1024 / 1024).toFixed(2);
+                    const usageMB = (estimate.usage / 1024 / 1024).toFixed(2);
+                    
+                    updateTestStatus('performance', 'success', `Storage: ${quotaMB}MB disponibili`);
+                    log(`Storage disponibile: ${quotaMB}MB, usato: ${usageMB}MB`, 'success');
+                    
+                    const persistent = await navigator.storage.persist();
+                    log(`Storage persistente: ${persistent}`, 'info');
+                    
+                    testResults.performance = true;
+                    return true;
+                } catch (error) {
+                    updateTestStatus('performance', 'error', `Errore: ${error.message}`);
+                    log(`Errore storage: ${error.message}`, 'error');
+                    testResults.performance = false;
+                    return false;
+                }
+            } else {
+                updateTestStatus('performance', 'error', 'Storage API non supportata');
+                log('Storage API non supportata', 'error');
+                testResults.performance = false;
+                return false;
+            }
+        }
+        
+        function showSummary() {
+            const totalTests = Object.keys(testResults).length;
+            const passedTests = Object.values(testResults).filter(Boolean).length;
+            const successRate = Math.round((passedTests / totalTests) * 100);
+            
+            document.getElementById('summary').style.display = 'block';
+            document.getElementById('progressFill').style.width = `${successRate}%`;
+            
+            let summaryText = '';
+            let status = '';
+            
+            if (successRate >= 80) {
+                status = '🎉 Ottimo!';
+                summaryText = `PWA configurata correttamente! (${passedTests}/${totalTests} test superati)`;
+            } else if (successRate >= 60) {
+                status = '⚠️  Buono';
+                summaryText = `PWA parzialmente funzionante (${passedTests}/${totalTests} test superati)`;
+            } else {
+                status = '❌ Bisogna migliorare';
+                summaryText = `PWA non configurata correttamente (${passedTests}/${totalTests} test superati)`;
+            }
+            
+            document.getElementById('summaryText').innerHTML = `
+                <h4>${status}</h4>
+                <p>${summaryText}</p>
+                <p><strong>Success Rate: ${successRate}%</strong></p>
+            `;
+            
+            log(`Test completati: ${passedTests}/${totalTests} (${successRate}%)`, successRate >= 80 ? 'success' : 'warning');
+        }
+        
+        function clearResults() {
+            document.getElementById('testResults').innerHTML = '';
+            document.getElementById('summary').style.display = 'none';
+            document.getElementById('logContainer').innerHTML = '<div style="color: #94a3b8; font-style: italic;">I log appariranno qui...</div>';
+            testResults = {};
+        }
+        
+        // Event listeners per cambi di stato
+        window.addEventListener('load', () => {
+            log('Pagina di test caricata', 'info');
+        });
+        
+        window.addEventListener('online', () => {
+            log('🟢 Connessione ripristinata', 'success');
+        });
+        
+        window.addEventListener('offline', () => {
+            log('🔴 Connessione persa - modalità offline attiva', 'error');
+        });
+        
+        // Gestisci messaggi dal service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.addEventListener('message', event => {
+                log(`📨 Messaggio dal Service Worker: ${JSON.stringify(event.data)}`, 'info');
+            });
+        }
+    </script>
+</body>
+</html>

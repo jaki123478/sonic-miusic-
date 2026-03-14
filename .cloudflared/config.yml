@@ -1,0 +1,8 @@
+tunnel: sonic-music-tunnel
+credentials-file: .cloudflared/sonic-music-tunnel.json
+
+ingress:
+  - hostname: sonic-music-trycloudflare.com
+    service: http://localhost:3000
+  - service: http_status:404
+catch-all-service: http://localhost:3000

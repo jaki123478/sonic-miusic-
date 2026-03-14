@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Sonic Music - Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #667eea; color: white; text-align: center; padding: 50px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .search-box { background: rgba(255,255,255,0.2); border: none; padding: 15px; border-radius: 25px; color: white; width: 300px; }
+        .song-item { background: rgba(255,255,255,0.1); padding: 15px; margin: 10px 0; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Sonic Music - TEST</h1>
+        <input type="text" class="search-box" id="searchInput" placeholder="🔍 Cerca canzoni..." onkeyup="searchSongs()">
+        <div id="playlistContainer"></div>
+    </div>
+    
+    <script>
+        const songs = [
+                    {
+                        title: "Sonic Boom",
+                        artist: "Sonic Music",
+                        duration: "3:45",
+                        emoji: "💥"
+                    },
+                    {
+                        title: "Green Hill Zone",
+                        artist: "Sonic Music",
+                        duration: "4:12",
+                        emoji: "🌿"
+                    },
+                    {
+                        title: "City Escape",
+                        artist: "Sonic Music",
+                        duration: "3:28",
+                        emoji: "🏃‍♂️"
+                    },
+                    {
+                        title: "Live & Learn",
+                        artist: "Sonic Music",
+                        duration: "5:01",
+                        emoji: "🎸"
+                    },
+                    {
+                        title: "His World",
+                        artist: "Sonic Music",
+                        duration: "4:35",
+                        emoji: "🌍"
+                    },
+                    {
+                        title: "Seven Rings in Hand",
+                        artist: "Sonic Music",
+                        duration: "3:52",
+                        emoji: "💍"
+                    },
+                    {
+                        title: "Reach for the Stars",
+                        artist: "Sonic Music",
+                        duration: "4:18",
+                        emoji: "⭐"
+                    },
+                    {
+                        title: "Escape from the City",
+                        artist: "Sonic Music",
+                        duration: "3:33",
+                        emoji: "🏙️"
+                    },
+                    {
+                        title: "CENERE",
+                        artist: "Lazza",
+                        duration: "3:00",
+                        emoji: "🔥"
+                    },
+                    {
+                        title: "Panico",
+                        artist: "Lazza ft. Takagi & Ketra",
+                        duration: "2:55",
+                        emoji: "🚨"
+                    },
+                    {
+                        title: "OUVERTOUR",
+                        artist: "Lazza",
+                        duration: "2:50",
+                        emoji: "🎤"
+                    }
+                ];
+
+        function searchSongs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredSongs = songs.filter(song => 
+                song.title.toLowerCase().includes(searchTerm) || 
+                song.artist.toLowerCase().includes(searchTerm)
+            );
+            
+            const container = document.getElementById('playlistContainer');
+            container.innerHTML = '';
+            
+            filteredSongs.forEach((song, index) => {
+                const songElement = document.createElement('div');
+                songElement.className = 'song-item';
+                songElement.innerHTML = `${song.emoji} ${song.title} - ${song.artist} (${song.duration})`;
+                container.appendChild(songElement);
+            });
+        }
+        
+        // Inizializza la playlist
+        searchSongs();
+    </script>
+</body>
+</html>

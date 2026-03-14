@@ -1,0 +1,6 @@
+{
+  "AccountTag": "your-account-tag",
+  "TunnelID": "lenses-loop-begun-car",
+  "TunnelName": "lenses-loop-begun-car",
+  "TunnelSecret": "base64-encoded-secret-here"
+}

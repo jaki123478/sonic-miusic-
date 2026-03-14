@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+# Cloudflared Downloader - Scarica direttamente cloudflared.exe
+import urllib.request
+import ssl
+import os
+
+try:
+    print("🚀 DOWNLOAD CLOUDFLARED DIRETTO")
+    print("================================")
+    print("📥 Download in corso...")
+    
+    # Disabilita verifica SSL (per problemi di certificati)
+    ssl._create_default_https_context = ssl._create_unverified_context
+    
+    url = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
+    output = "cloudflared.exe"
+    
+    # Scarica il file
+    urllib.request.urlretrieve(url, output)
+    
+    print("✅ Download completato!")
+    print(f"📁 File salvato: {output}")
+    print(f"📊 Dimensione: {os.path.getsize(output)} bytes")
+    
+except Exception as e:
+    print(f"❌ Download fallito: {e}")
+    print("📋 Procedura manuale:")
+    print("   1. Vai su: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/installation/")
+    print("   2. Scarica cloudflared-windows-amd64.exe")
+    print("   3. Rinomina in cloudflared.exe")
+
+input("\nPremi INVIO per uscire...")

@@ -1,0 +1,7 @@
+tunnel: lenses-loop-begun-car
+credentials-file: ./lenses-loop-begun-car.json
+
+ingress:
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:3001
+  - service: http_status:404

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Sonic Music - Service Available</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .status {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .link-box {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: white;
+            color: #4CAF50;
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .features h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+        
+        .share-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status">✅</div>
+        <h1>SERVICE AVAILABLE</h1>
+        <h2>Sonic Music Server è ATTIVO!</h2>
+        
+        <div class="link-box">
+            🔗 https://lenses-loop-begun-car.trycloudflare.com
+        </div>
+        
+        <button class="copy-btn" onclick="copyLink()">📋 Copia Link</button>
+        <button class="whatsapp-btn" onclick="shareOnWhatsApp()">📱 Condividi su WhatsApp</button>
+        
+        <div class="features">
+            <h3>🎵 L'app include:</h3>
+            <ul>
+                <li>Lettore musicale completo</li>
+                <li>Playlist personalizzate</li>
+                <li>Condivisione facile con amici</li>
+                <li>Funziona su tutti i dispositivi</li>
+                <li>Interfaccia moderna e responsive</li>
+                <li>Server sempre attivo e disponibile</li>
+            </ul>
+        </div>
+        
+        <div class="share-section">
+            <h3>🚀 Pronto per condividere!</h3>
+            <p>Il tuo server Sonic Music è attivo e pronto per i tuoi amici.</p>
+            <p><strong>Link da condividere:</strong> https://lenses-loop-begun-car.trycloudflare.com</p>
+        </div>
+    </div>
+
+    <script>
+        function copyLink() {
+            const link = 'https://lenses-loop-begun-car.trycloudflare.com';
+            
+            // Prova il metodo moderno
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(link).then(() => {
+                    showCopySuccess();
+                }).catch(() => {
+                    fallbackCopy(link);
+                });
+            } else {
+                fallbackCopy(link);
+            }
+        }
+        
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (err) {
+                alert('❌ Impossibile copiare il link. Copialo manualmente: ' + text);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function showCopySuccess() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Copiato!';
+            btn.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+        
+        function shareOnWhatsApp() {
+            const message = '🎵 Hey! Ascolta musica con me su Sonic Music!\n🔗 Link: https://lenses-loop-begun-car.trycloudflare.com\n✅ Funziona da cellulare, tablet e PC!\n🎧 Entra nella mia playlist!';
+            const url = 'https://wa.me/?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+        
+        // Aggiungi effetti speciali
+        document.addEventListener('DOMContentLoaded', function() {
+            // Effetto di benvenuto
+            setTimeout(() => {
+                document.querySelector('.container').style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    document.querySelector('.container').style.transform = 'scale(1)';
+                }, 200);
+            }, 1000);
+            
+            // Mostra messaggio di benvenuto
+            console.log('🎵 Sonic Music Service Available! Pronto per condividere con gli amici!');
+        });
+    </script>
+</body>
+</html>

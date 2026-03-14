@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test PWA Sonic Music</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 3px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test PWA Sonic Music</h1>
+    
+    <div class="test-section">
+        <h2>1. Registrazione Service Worker</h2>
+        <div id="sw-status" class="status info">In attesa...</div>
+        <button onclick="testServiceWorker()">Test Service Worker</button>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Background Sync</h2>
+        <div id="sync-status" class="status info">In attesa...</div>
+        <button onclick="testBackgroundSync()">Test Background Sync</button>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Offline</h2>
+        <div id="offline-status" class="status info">In attesa...</div>
+        <button onclick="testOffline()">Simula Offline</button>
+        <button onclick="testOnline()">Torna Online</button>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Test Cache</h2>
+        <div id="cache-status" class="status info">In attesa...</div>
+        <button onclick="testCache()">Test Cache</button>
+        <button onclick="clearCache()">Pulisci Cache</button>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Installazione PWA</h2>
+        <div id="pwa-status" class="status info">In attesa...</div>
+        <button onclick="testPWAInstall()">Test Installazione</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Log Test</h2>
+        <div id="log" style="background-color: #f8f9fa; padding: 10px; border-radius: 3px; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto;"></div>
+        <button onclick="clearLog()">Pulisci Log</button>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        let swRegistration;
+
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function updateStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+        }
+
+        // Test 1: Service Worker
+        async function testServiceWorker() {
+            log('Testing Service Worker...');
+            
+            if (!('serviceWorker' in navigator)) {
+                updateStatus('sw-status', 'Service Worker non supportato', 'error');
+                log('Service Worker non supportato in questo browser');
+                return;
+            }
+
+            try {
+                const registration = await navigator.serviceWorker.register('/service-worker.js');
+                swRegistration = registration;
+                
+                updateStatus('sw-status', `Service Worker registrato: ${registration.scope}`, 'success');
+                log(`Service Worker registrato con successo: ${registration.scope}`);
+                
+                // Test sync support
+                if ('sync' in registration) {
+                    log('Background sync supportato');
+                } else {
+                    log('Background sync non supportato');
+                }
+                
+            } catch (error) {
+                updateStatus('sw-status', `Errore: ${error.message}`, 'error');
+                log(`Errore registrazione Service Worker: ${error.message}`);
+            }
+        }
+
+        // Test 2: Background Sync
+        async function testBackgroundSync() {
+            log('Testing Background Sync...');
+            
+            if (!swRegistration || !('sync' in swRegistration)) {
+                updateStatus('sync-status', 'Background sync non disponibile', 'error');
+                log('Background sync non disponibile');
+                return;
+            }
+
+            try {
+                await swRegistration.sync.register('background-music-sync');
+                updateStatus('sync-status', 'Background sync registrato con successo', 'success');
+                log('Background sync registrato con successo');
+                
+                // Test sync con dati di esempio
+                const testData = {
+                    type: 'SYNC_FAVORITES',
+                    timestamp: Date.now(),
+                    data: {
+                        favorites: ['song1', 'song2', 'song3'],
+                        lastSync: new Date().toISOString()
+                    }
+                };
+                
+                // Invia messaggio al service worker
+                if (swRegistration.active) {
+                    swRegistration.active.postMessage(testData);
+                    log('Messaggio inviato al Service Worker');
+                }
+                
+            } catch (error) {
+                updateStatus('sync-status', `Errore sync: ${error.message}`, 'error');
+                log(`Errore background sync: ${error.message}`);
+            }
+        }
+
+        // Test 3: Offline/Online
+        function testOffline() {
+            log('Simulazione modalità offline...');
+            
+            // Disabilita la rete (simulazione)
+            if (window.chrome && window.chrome.webview) {
+                // Per Chrome DevTools
+                log('Per testare offline, usa Chrome DevTools > Network > Offline');
+                updateStatus('offline-status', 'Per testare offline, usa Chrome DevTools', 'info');
+            } else {
+                log('Modalità offline simulata - le richieste di rete dovrebbero essere intercettate dal Service Worker');
+                updateStatus('offline-status', 'Modalità offline simulata', 'info');
+            }
+            
+            // Test fetch offline
+            testOfflineFetch();
+        }
+
+        function testOnline() {
+            log('Tornando online...');
+            updateStatus('offline-status', 'Modalità online', 'success');
+            log('Modalità online ripristinata');
+        }
+
+        async function testOfflineFetch() {
+            try {
+                const response = await fetch('/test-offline.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`Dati recuperati offline: ${JSON.stringify(data)}`);
+                    updateStatus('offline-status', 'Dati recuperati offline con successo', 'success');
+                }
+            } catch (error) {
+                log(`Errore fetch offline: ${error.message}`);
+                updateStatus('offline-status', 'Errore nel recupero dati offline', 'error');
+            }
+        }
+
+        // Test 4: Cache
+        async function testCache() {
+            log('Testing Cache API...');
+            
+            if (!('caches' in window)) {
+                updateStatus('cache-status', 'Cache API non supportata', 'error');
+                log('Cache API non supportata');
+                return;
+            }
+
+            try {
+                // Test cache sonic-music-state
+                const cache = await caches.open('sonic-music-state');
+                
+                const testData = {
+                    timestamp: Date.now(),
+                    lastSync: new Date().toISOString(),
+                    backgroundActive: true,
+                    favorites: ['song1', 'song2']
+                };
+                
+                await cache.put('/music-state-test', new Response(JSON.stringify(testData)));
+                log('Dati salvati in cache con successo');
+                
+                // Recupera i dati
+                const response = await cache.match('/music-state-test');
+                if (response) {
+                    const data = await response.json();
+                    updateStatus('cache-status', `Cache funzionante: ${data.favorites.length} preferiti`, 'success');
+                    log(`Dati recuperati dalla cache: ${JSON.stringify(data)}`);
+                }
+                
+            } catch (error) {
+                updateStatus('cache-status', `Errore cache: ${error.message}`, 'error');
+                log(`Errore Cache API: ${error.message}`);
+            }
+        }
+
+        async function clearCache() {
+            log('Pulizia cache...');
+            
+            try {
+                if ('caches' in window) {
+                    const cacheNames = await caches.keys();
+                    for (const cacheName of cacheNames) {
+                        await caches.delete(cacheName);
+                        log(`Cache eliminata: ${cacheName}`);
+                    }
+                    updateStatus('cache-status', 'Cache pulita con successo', 'success');
+                }
+            } catch (error) {
+                log(`Errore pulizia cache: ${error.message}`);
+                updateStatus('cache-status', `Errore: ${error.message}`, 'error');
+            }
+        }
+
+        // Test 5: PWA Install
+        function testPWAInstall() {
+            log('Testing PWA Install...');
+            
+            if ('BeforeInstallPromptEvent' in window) {
+                updateStatus('pwa-status', 'PWA Install supportato', 'success');
+                log('PWA Install supportato');
+            } else {
+                updateStatus('pwa-status', 'PWA Install non supportato', 'info');
+                log('PWA Install non supportato in questo browser');
+            }
+            
+            // Test manifest
+            testManifest();
+        }
+
+        async function testManifest() {
+            try {
+                const response = await fetch('/manifest.json');
+                if (response.ok) {
+                    const manifest = await response.json();
+                    log(`Manifest caricato: ${manifest.name}`);
+                    updateStatus('pwa-status', `Manifest: ${manifest.short_name}`, 'success');
+                } else {
+                    log('Manifest non trovato');
+                    updateStatus('pwa-status', 'Manifest non trovato', 'error');
+                }
+            } catch (error) {
+                log(`Errore caricamento manifest: ${error.message}`);
+                updateStatus('pwa-status', `Errore manifest: ${error.message}`, 'error');
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        // Event listeners
+        window.addEventListener('load', () => {
+            log('Pagina di test caricata');
+            
+            // Test automatico del service worker
+            setTimeout(() => {
+                testServiceWorker();
+            }, 1000);
+        });
+
+        // Gestisci messaggi dal service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.addEventListener('message', event => {
+                log(`Messaggio dal Service Worker: ${JSON.stringify(event.data)}`);
+                
+                if (event.data && event.data.type === 'SYNC_FAVORITES') {
+                    updateStatus('sync-status', 'Sincronizzazione preferiti completata', 'success');
+                }
+            });
+        }
+
+        // Test network status
+        window.addEventListener('online', () => {
+            log('Connessione ripristinata');
+            updateStatus('offline-status', 'Online', 'success');
+        });
+
+        window.addEventListener('offline', () => {
+            log('Connessione persa');
+            updateStatus('offline-status', 'Offline', 'error');
+        });
+    </script>
+</body>
+</html>

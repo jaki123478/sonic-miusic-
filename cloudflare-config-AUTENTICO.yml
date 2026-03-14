@@ -1,0 +1,27 @@
+# Configurazione Tunnel Cloudflare - Link Fisso
+tunnel: lenses-loop-begun-car
+credentials-file: lenses-loop-begun-car-AUTENTICO.json
+origincert: .cloudflared/cert.pem
+
+# Impostazioni di connessione
+protocol: http2
+heartbeat-count: 5
+retries: 5
+
+# Regole di ingresso
+ingress:
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:3001
+    path: /.*
+    originRequest:
+      connectTimeout: 30s
+      tlsTimeout: 30s
+      tcpKeepAlive: 30s
+      noHappyEyeballs: false
+      keepAliveConnections: 10
+      keepAliveTimeout: 30s
+  - service: http_status:404
+
+# Log
+transport-log: tunnel-autentico.log
+log-level: info

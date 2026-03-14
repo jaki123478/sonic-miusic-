@@ -1,0 +1,41 @@
+🚀 GUIDA RAPIDA - TUNNEL CLOUDFLARE PER SONIC MUSIC
+==================================================
+
+📋 PASSAGGI PER OTTENERE IL LINK PUBBLICO:
+
+1️⃣ SCARICA CLOUDFLARED:
+   • Vai su: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/installation/
+   • Scarica la versione Windows (cloudflared-windows-amd64.exe)
+   • Rinominalo in "cloudflared.exe"
+
+2️⃣ AVVIA IL SERVER SONIC MUSIC:
+   • Esegui: AVVIA-SERVER-ORANGE.bat
+   • Aspetta che appaia "Server avviato"
+   • Verifica che funziona su: http://localhost:3000
+
+3️⃣ AVVIA IL TUNNEL:
+   • Apri un NUOVO terminale
+   • Vai nella cartella del progetto
+   • Esegui: cloudflared.exe tunnel --url http://localhost:3000
+   • Aspetta 10-15 secondi
+
+4️⃣ OTTIENI IL LINK:
+   • Il link apparirà nel terminale
+   • Cerca una riga che finisce con: trycloudflare.com
+   • Copia il link completo
+
+💡 IL TUO LINK SARA' QUALCOSA COME:
+   https://qualcosa.trycloudflare.com
+
+⚠️ IMPORTANTE:
+   • Il link cambia ogni volta (è un tunnel temporaneo)
+   • Per il link fisso https://lenses-loop-begun-car.trycloudflare.com servono configurazioni aggiuntive
+
+🎯 PER IL LINK FISSO:
+   • Contattami quando il tunnel temporaneo funziona
+   • Ti guiderò per il tunnel permanente
+
+📞 SE HAI PROBLEMI:
+   • Controlla che il server sia attivo su http://localhost:3000
+   • Verifica che cloudflared.exe sia nella cartella
+   • Riprova i passaggi da capo

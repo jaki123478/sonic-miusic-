@@ -1,0 +1,40 @@
+🎯 GUIDA PER CREARE TUNNEL CLOUDFLARE PERMANENTE
+
+📍 OBIETTIVO: Ottenere il link fisso https://lenses-loop-begun-car.trycloudflare.com
+
+⚠️  PREREQUISITO: Devi avere già un account Cloudflare (come hai detto)
+
+📋 PASSAGGI DA ESEGUIRE:
+
+1️⃣ PRIMA COSA: Scarica il certificato Cloudflare
+   - Apri un terminale PowerShell
+   - Esegui: cloudflared tunnel login
+   - Apri il link che ti appare nel browser
+   - Autorizza l'accesso al tuo account Cloudflare
+   - Il certificato verrà salvato in: C:\Users\[TUO-UTENTE]\.cloudflared\cert.pem
+
+2️⃣ CREA IL TUNNEL PERMANENTE:
+   - Dopo il login, esegui: cloudflared tunnel create lenses-loop-begun-car
+   - Il tunnel verrà creato con il nome esatto che vuoi
+
+3️⃣ CONFIGURA IL TUNNEL:
+   - Crea un file config.yml in: C:\Users\[TUO-UTENTE]\.cloudflared\
+   - Contenuto del file:
+
+```yaml
+tunnel: lenses-loop-begun-car
+credentials-file: C:\Users\[TUO-UTENTE]\.cloudflared\lenses-loop-begun-car.json
+
+ingress:
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:3001
+  - service: http_status:404
+```
+
+4️⃣ AVVIA IL TUNNEL PERMANENTE:
+   - Esegui: cloudflared tunnel run lenses-loop-begun-car
+
+✅ RISULTATO: Il tuo link fisso sarà https://lenses-loop-begun-car.trycloudflare.com
+
+🔧 ALTERNATIVA PIÙ SEMPLICE:
+Se vuoi che lo faccia io automaticamente, fammi sapere e creerò uno script completo!

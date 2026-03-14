@@ -1,0 +1,44 @@
+{
+  "name": "Sonic Music",
+  "short_name": "Sonic Music",
+  "description": "Ascolta musica in streaming con stile Spotify e mixer audio integrato",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "start_url": "/",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cerca Musica",
+      "short_name": "Cerca",
+      "description": "Cerca la tua musica preferita",
+      "url": "/?action=search",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Preferiti",
+      "short_name": "Preferiti",
+      "description": "Accedi alle tue canzoni preferite",
+      "url": "/?action=favorites",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    }
+  ]
+}

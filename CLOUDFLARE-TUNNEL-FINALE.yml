@@ -1,0 +1,41 @@
+# Cloudflare Tunnel Configuration - SONIC MUSIC
+# Link fisso: https://lenses-loop-begun-car.trycloudflare.com
+# Creato il: 2026-03-13
+
+tunnel: lenses-loop-begun-car
+credentials-file: C:\Users\Jaki1\.cloudflared\lenses-loop-begun-car.json
+
+# Configurazione per servire l'app Sonic Music
+ingress:
+  # Regola principale: servi l'app HTML direttamente
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:8080
+    path: /
+    
+  # Fallback per file statici
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:8080
+    path: /static/*
+    
+  # Fallback per API (se necessario)
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:8080
+    path: /api/*
+    
+  # Regola di default - servi sempre l'app
+  - service: http://localhost:8080
+
+# Impostazioni avanzate per garantire disponibilità
+warp-routing:
+  enabled: true
+
+# HTTP2 per migliori prestazioni
+protocol: http2
+
+# Timeout configurati per evitare errori
+timeout: 30s
+retries: 5
+
+# Logging per debug
+log-level: info
+log-file: C:\Users\Jaki1\Desktop\sonic miusic\cloudflared.log

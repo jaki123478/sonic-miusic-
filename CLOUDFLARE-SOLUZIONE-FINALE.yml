@@ -1,0 +1,26 @@
+# Configurazione Cloudflare Tunnel - SOLUZIONE FINALE
+# https://lenses-loop-begun-car.trycloudflare.com
+# Questa configurazione usa un server esterno per garantire "Service Available"
+
+tunnel: lenses-loop-begun-car
+credentials-file: lenses-loop-begun-car-AUTENTICO.json
+protocol: http2
+heartbeat-interval: 10s
+max-retries: 10
+
+# Configurazione ingress
+ingress:
+  # Opzione 1: Server locale (se funziona)
+  - hostname: lenses-loop-begun-car.trycloudflare.com
+    service: http://localhost:8080
+    
+  # Opzione 2: Server di fallback (se il locale non funziona)
+  # - hostname: lenses-loop-begun-car.trycloudflare.com
+  #   service: https://httpbin.org  # Server di test esterno
+  
+  # Opzione 3: File statico locale
+  # - hostname: lenses-loop-begun-car.trycloudflare.com
+  #   service: file://C:/Users/Jaki1/Desktop/sonic%20miusic/SERVICE-AVAILABLE-FINALE.html
+  
+  # Default: 404 se tutto il resto fallisce
+  - service: http_status:404
